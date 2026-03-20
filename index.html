@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Gym - Transform Your Life</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@4.5.15/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 5px 5px 15px #d1d1d1, -5px -5px 15px #ffffff;
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .pricing-card:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+        
+        .schedule-item {
+            transition: all 0.3s ease;
+        }
+        
+        .schedule-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .stats-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">
+                            <i class="fas fa-dumbbell mr-2"></i>PowerFit
+                        </span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium transition">Home</a>
+                        <a href="#features" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium transition">Features</a>
+                        <a href="#classes" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium transition">Classes</a>
+                        <a href="#testimonials" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium transition">Testimonials</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium transition">Pricing</a>
+                        <a href="#contact" class="btn-primary text-white px-6 py-2 rounded-full font-medium">Join Now</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-purple-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-64 bg-white shadow-xl md:hidden">
+            <div class="px-4 pt-20 pb-6 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium">Home</a>
+                <a href="#features" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium">Features</a>
+                <a href="#classes" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium">Classes</a>
+                <a href="#testimonials" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium">Testimonials</a>
+                <a href="#pricing" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md font-medium">Pricing</a>
+                <a href="#contact" class="block btn-primary text-white px-6 py-2 rounded-full font-medium text-center">Join Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://image.qwenlm.ai/public_source/41723a15-3026-4b6c-9d36-2958c1f15bfd/136393724-7e6d-42b6-9656-062d6ddc48df.png" 
+                 alt="Gym Interior" 
+                 class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Transform Your Body,<br>
+                <span class="gradient-bg bg-clip-text text-transparent">Transform Your Life</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+                Join the premier fitness community in your area. Expert trainers, state-of-the-art equipment, and a supportive environment to help you reach your goals.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="btn-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-lg transition">
+                    <i class="fas fa-star mr-2"></i>Claim Your Free 7-Day Pass
+                </a>
+                <a href="#features" class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-play-circle mr-2"></i>Learn More
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center items-center space-x-8 text-white">
+                <div class="text-center">
+                    <div class="text-3xl font-bold counter" id="members-count">2500+</div>
+                    <div class="text-sm opacity-80">Happy Members</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold counter" id="trainers-count">50+</div>
+                    <div class="text-sm opacity-80">Expert Trainers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold counter" id="classes-count">100+</div>
+                    <div class="text-sm opacity-80">Weekly Classes</div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose PowerFit?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    We provide everything you need to achieve your fitness goals in a supportive, motivating environment.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Community Support</h3>
+                    <p class="text-gray-600">Join a motivating community of like-minded individuals who will support and inspire your fitness journey.</p>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-dumbbell text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Modern Equipment</h3>
+                    <p class="text-gray-600">Access to state-of-the-art fitness equipment and facilities designed for optimal performance.</p>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user-graduate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Expert Trainers</h3>
+                    <p class="text-gray-600">Certified personal trainers who create customized workout plans tailored to your specific goals.</p>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">24/7 Access</h3>
+                    <p class="text-gray-600">Work out on your schedule with round-the-clock access to our facilities.</p>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Health Tracking</h3>
+                    <p class="text-gray-600">Monitor your progress with our integrated health tracking system and regular assessments.</p>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shower text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Premium Amenities</h3>
+                    <p class="text-gray-600">Enjoy luxury amenities including saunas, showers, lockers, and a juice bar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Classes</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    From high-intensity workouts to relaxing yoga, we have something for everyone.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://image.qwenlm.ai/public_source/41723a15-3026-4b6c-9d36-2958c1f15bfd/1de6adc62-c07a-4926-9bbb-990c42ce4b2a.png" 
+                         alt="Group Fitness Class" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Group Fitness Classes</h3>
+                        <div class="space-y-3">
+                            <div class="schedule-item flex justify-between items-center p-3 rounded-lg">
+                                <div>
+                                    <span class="font-semibold text-gray-900">HIIT Training</span>
+                                    <span class="text-gray-500 text-sm ml-2">Mon, Wed, Fri - 6:00 AM</span>
+                                </div>
+                                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium">Popular</span>
+                            </div>
+                            <div class="schedule-item flex justify-between items-center p-3 rounded-lg">
+                                <div>
+                                    <span class="font-semibold text-gray-900">Yoga Flow</span>
+                                    <span class="text-gray-500 text-sm ml-2">Tue, Thu - 7:00 PM</span>
+                                </div>
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium">Beginner</span>
+                            </div>
+                            <div class="schedule-item flex justify-between items-center p-3 rounded-lg">
+                                <div>
+                                    <span class="font-semibold text-gray-900">Spin Class</span>
+                                    <span class="text-gray-500 text-sm ml-2">Daily - 5:30 PM</span>
+                                </div>
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">All Levels</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://image.qwenlm.ai/public_source/41723a15-3026-4b6c-9d36-2958c1f15bfd/1ea8d3b37-5460-44d2-b2cf-df707ef12091.png" 
+                         alt="Personal Training" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Personal Training</h3>
+                        <p class="text-gray-600 mb-6">Get one-on-one attention from our certified trainers who will create a personalized workout plan just for you.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-gray-700">Customized workout plans</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-gray-700">Nutrition guidance</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-gray-700">Progress tracking</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-gray-700">Flexible scheduling</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn-primary text-white px-6 py-3 rounded-full font-medium mt-6 inline-block">
+                            Book Free Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Success Stories</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    See what our members have to say about their transformation journey.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            JD
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">John Doe</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I've lost 30 pounds in 3 months! The trainers are amazing and the community is so supportive. Best decision I ever made."</p>
+                    <div class="text-sm text-gray-500">Member since 2023</div>
+                </div>
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            SM
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">Sarah Miller</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The variety of classes keeps me motivated. I love the yoga sessions after a tough week at work. Highly recommend!"</p>
+                    <div class="text-sm text-gray-500">Member since 2022</div>
+                </div>
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            MJ
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900">Mike Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"24/7 access is a game changer for my schedule. The equipment is top-notch and always well-maintained."</p>
+                    <div class="text-sm text-gray-500">Member since 2023</div>
+                </div>
+            </div>
+            
+            <!-- Transformation Image -->
+            <div class="mt-16 text-center">
+                <img src="https://image.qwenlm.ai/public_source/41723a15-3026-4b6c-9d36-2958c1f15bfd/1f61b6d5a-7035-4bc1-a755-17150c37ca13.png" 
+                     alt="Fitness Transformation" 
+                     class="max-w-4xl mx-auto rounded-2xl shadow-xl">
+                <p class="mt-6 text-xl font-semibold text-gray-700">Real Results from Real Members</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    No hidden fees. No long-term contracts. Choose the plan that fits your lifestyle.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="pricing-card bg-white rounded-2xl p-8 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Basic</h3>
+                    <p class="text-gray-600 mb-6">Perfect for beginners</p>
+                    <div class="text-5xl font-bold text-gray-900 mb-2">$29</div>
+                    <div class="text-gray-500 mb-8">per month</div>
+                    <ul class="text-left space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Gym access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Locker room access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Free WiFi</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Group classes</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Personal training</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full border-2 border-purple-600 text-purple-600 px-6 py-3 rounded-full font-medium hover:bg-purple-600 hover:text-white transition">
+                        Get Started
+                    </a>
+                </div>
+                <div class="pricing-card featured bg-white rounded-2xl p-8 text-center transform scale-105">
+                    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-1 rounded-full text-sm font-medium mb-4 inline-block">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Premium</h3>
+                    <p class="text-gray-600 mb-6">Best value for regulars</p>
+                    <div class="text-5xl font-bold text-gray-900 mb-2">$49</div>
+                    <div class="text-gray-500 mb-8">per month</div>
+                    <ul class="text-left space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">24/7 Gym access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">All group classes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Sauna & Spa access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Free guest passes (2/month)</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Personal training</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn-primary block w-full text-white px-6 py-3 rounded-full font-medium">
+                        Get Started
+                    </a>
+                </div>
+                <div class="pricing-card bg-white rounded-2xl p-8 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Elite</h3>
+                    <p class="text-gray-600 mb-6">For serious athletes</p>
+                    <div class="text-5xl font-bold text-gray-900 mb-2">$89</div>
+                    <div class="text-gray-500 mb-8">per month</div>
+                    <ul class="text-left space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">All Premium features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">4 Personal training sessions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Nutrition consultation</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Priority booking</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Free merchandise</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full border-2 border-purple-600 text-purple-600 px-6 py-3 rounded-full font-medium hover:bg-purple-600 hover:text-white transition">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Lead Capture Section -->
+    <section id="contact" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h2 class="text-4xl font-bold mb-6">Start Your Fitness Journey Today</h2>
+                    <p class="text-xl mb-8 opacity-90">
+                        Sign up now and get your first 7 days completely free. No commitment, no credit card required.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Call Us</div>
+                                <div class="opacity-80">(555) 123-4567</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email Us</div>
+                                <div class="opacity-80">info@powerfitgym.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Visit Us</div>
+                                <div class="opacity-80">123 Fitness Street, Gym City, GC 12345</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Claim Your Free 7-Day Pass</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" name="name" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                            <input type="email" name="email" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" name="phone" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="(555) 123-4567">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Fitness Goal</label>
+                            <select name="goal" class="form-input w-full px-4 py-3 rounded-lg">
+                                <option value="">Select your goal</option>
+                                <option value="weight-loss">Weight Loss</option>
+                                <option value="muscle-gain">Muscle Gain</option>
+                                <option value="general-fitness">General Fitness</option>
+                                <option value="sports-performance">Sports Performance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary w-full text-white px-6 py-4 rounded-lg font-bold text-lg hover:shadow-lg transition">
+                            <i class="fas fa-gift mr-2"></i>Get My Free Pass
+                        </button>
+                        <p class="text-sm text-gray-500 text-center">
+                            <i class="fas fa-lock mr-1"></i> Your information is secure. No spam, ever.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">
+                        <i class="fas fa-dumbbell mr-2"></i>PowerFit
+                    </span>
+                    <p class="mt-4 text-gray-400">
+                        Transforming lives through fitness since 2015. Join our community and start your journey today.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#classes" class="text-gray-400 hover:text-white transition">Classes</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Classes</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">HIIT Training</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Yoga</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Spin Class</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Personal Training</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Group Fitness</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Mon - Fri</span>
+                            <span>24 Hours</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Saturday</span>
+                            <span>24 Hours</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span>24 Hours</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 PowerFit Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center animate-fade-in">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-green-500 text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Welcome to PowerFit!</h3>
+            <p class="text-gray-600 mb-6">Your free 7-day pass has been sent to your email. We'll contact you within 24 hours to schedule your orientation.</p>
+            <button onclick="closeModal()" class="btn-primary text-white px-8 py-3 rounded-full font-medium">
+                Got It!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Counter Animation
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start) + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + '+';
+                }
+            }
+            
+            updateCounter();
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    
+                    // Animate counters when in view
+                    if (entry.target.querySelector('#members-count')) {
+                        animateCounter(document.getElementById('members-count'), 2500, 2000);
+                        animateCounter(document.getElementById('trainers-count'), 50, 2000);
+                        animateCounter(document.getElementById('classes-count'), 100, 2000);
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would typically send to your backend
+            console.log('Form submitted:', data);
+            
+            // Show success modal
+            successModal.classList.remove('hidden');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        function closeModal() {
+            successModal.classList.add('hidden');
+        }
+        
+        // Close modal when clicking outside
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Initialize counters on page load
+        window.addEventListener('load', () => {
+            animateCounter(document.getElementById('members-count'), 2500, 2000);
+            animateCounter(document.getElementById('trainers-count'), 50, 2000);
+            animateCounter(document.getElementById('classes-count'), 100, 2000);
+        });
+    </script>
+</body>
+</html>
+
